@@ -29,6 +29,7 @@ jobs:
           test -n "$PROJECT_DIR"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
+
       - name: Corriger Java et Kotlin
         run: |
           python3 - <<'PY'
@@ -54,6 +55,7 @@ jobs:
                   "    buildFeatures",
                   """    kotlinOptions {
                   jvmTarget = "17"
+                  freeCompilerArgs += "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api"
               }
 
               buildFeatures""",
@@ -61,8 +63,9 @@ jobs:
               )
 
           p.write_text(s)
-          print("Correction appliquée :", p)
+          print("Correction Java, Kotlin et Material 3 appliquée.")
           PY
+        
 
       - name: Installer Gradle
         uses: gradle/actions/setup-gradle@v4
